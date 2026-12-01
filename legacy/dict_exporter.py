@@ -2,11 +2,8 @@ from models import Circle, Rectangle, TextLabel
 
 
 def export_to_dict(shapes: tuple[object, ...]) -> list[dict[str, object]]:
-    """
-    Ещё одна операция, зависящая от конкретных типов фигур.
-    """
+    """Исходный формат экспорта сохранён для обратной совместимости."""
     result: list[dict[str, object]] = []
-
     for shape in shapes:
         if isinstance(shape, Circle):
             result.append(
@@ -38,5 +35,4 @@ def export_to_dict(shapes: tuple[object, ...]) -> list[dict[str, object]]:
             )
         else:
             raise TypeError(f"Unsupported shape: {type(shape).__name__}")
-
     return result

@@ -2,12 +2,8 @@ from models import Circle, Rectangle, TextLabel
 
 
 def render_text(shapes: tuple[object, ...]) -> str:
-    """
-    Текущий renderer знает обо всех типах фигур.
-    При добавлении нового типа его, вероятно, придётся изменять.
-    """
+    """Исходный текстовый вывод оставлен для обратной совместимости."""
     lines: list[str] = []
-
     for shape in shapes:
         if isinstance(shape, Circle):
             lines.append(
@@ -26,5 +22,4 @@ def render_text(shapes: tuple[object, ...]) -> str:
             )
         else:
             raise TypeError(f"Unsupported shape: {type(shape).__name__}")
-
     return "\n".join(lines)

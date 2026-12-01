@@ -1,0 +1,67 @@
+classDiagram
+    direction LR
+
+    class Prototype {
+        <<interface>>
+        +clone() Self
+    }
+    class Circle {
+        +center: Point
+        +radius: float
+        +style: Style
+        +move(dx, dy)
+        +clone() Circle
+    }
+    class Rectangle {
+        +top_left: Point
+        +width: float
+        +height: float
+        +style: Style
+        +move(dx, dy)
+        +clone() Rectangle
+    }
+    class TextLabel {
+        +position: Point
+        +text: str
+        +style: Style
+        +move(dx, dy)
+        +clone() TextLabel
+    }
+    class DrawingDocument {
+        -_shapes: list
+        +add(shape)
+        +remove(shape)
+        +shapes() tuple
+        +move_all(dx, dy)
+        +create_memento() DocumentMemento
+        +restore(memento)
+    }
+    class DocumentMemento {
+        -__state: tuple
+        +_restore_state() tuple
+    }
+    class DocumentHistory {
+        -_document: DrawingDocument
+        -_undo_stack: list
+        -_redo_stack: list
+        +execute(action)
+        +undo() bool
+        +redo() bool
+        +clear()
+        +can_undo bool
+        +can_redo bool
+    }
+    class AppClient {
+        +build_demo_document()
+        +main()
+    }
+
+    Prototype <|.. Circle : реализует
+    Prototype <|.. Rectangle : реализует
+    Prototype <|.. TextLabel : реализует
+    DrawingDocument --> DocumentMemento : создаёт / восстанавливает
+    DocumentHistory o-- DocumentMemento : хранит снимки
+    DocumentHistory --> DrawingDocument : управляет историей
+    AppClient --> Prototype : вызывает clone()
+    AppClient --> DocumentHistory : execute / undo / redo
+    AppClient --> DrawingDocument : создаёт документ

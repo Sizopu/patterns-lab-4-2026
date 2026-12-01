@@ -1,6 +1,6 @@
 [project]
 name = "dp-lab04"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = []
 
@@ -14,3 +14,11 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-q"
 pythonpath = ["."]
+
+[tool.setuptools]
+py-modules = ["app", "document"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["models*", "patterns*", "legacy*"]
+exclude = ["tests*", "docs*"]

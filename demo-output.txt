@@ -1,0 +1,42 @@
+=== Исходный документ ===
+Circle(center=(10, 10), radius=5, fill=lightblue)
+Rectangle(top_left=(20, 15), size=30x10, fill=lightblue)
+Text(position=(5, 40), text='Design Patterns', font=serif)
+
+=== После копирования окружности (Prototype + Memento) ===
+Circle(center=(10, 10), radius=5, fill=lightblue)
+Rectangle(top_left=(20, 15), size=30x10, fill=lightblue)
+Text(position=(5, 40), text='Design Patterns', font=serif)
+Circle(center=(25, 10), radius=5, fill=orange)
+
+=== После undo добавления копии ===
+Circle(center=(10, 10), radius=5, fill=lightblue)
+Rectangle(top_left=(20, 15), size=30x10, fill=lightblue)
+Text(position=(5, 40), text='Design Patterns', font=serif)
+
+=== После redo добавления копии ===
+Circle(center=(10, 10), radius=5, fill=lightblue)
+Rectangle(top_left=(20, 15), size=30x10, fill=lightblue)
+Text(position=(5, 40), text='Design Patterns', font=serif)
+Circle(center=(25, 10), radius=5, fill=orange)
+
+=== После перемещения всех фигур ===
+Circle(center=(15, 13), radius=5, fill=lightblue)
+Rectangle(top_left=(25, 18), size=30x10, fill=lightblue)
+Text(position=(10, 43), text='Design Patterns', font=serif)
+Circle(center=(30, 13), radius=5, fill=orange)
+
+=== После undo ===
+Circle(center=(10, 10), radius=5, fill=lightblue)
+Rectangle(top_left=(20, 15), size=30x10, fill=lightblue)
+Text(position=(5, 40), text='Design Patterns', font=serif)
+Circle(center=(25, 10), radius=5, fill=orange)
+
+=== После redo ===
+Circle(center=(15, 13), radius=5, fill=lightblue)
+Rectangle(top_left=(25, 18), size=30x10, fill=lightblue)
+Text(position=(10, 43), text='Design Patterns', font=serif)
+Circle(center=(30, 13), radius=5, fill=orange)
+
+=== Экспорт документа ===
+[{'type': 'circle', 'x': 15, 'y': 13, 'radius': 5}, {'type': 'rectangle', 'x': 25, 'y': 18, 'width': 30, 'height': 10}, {'type': 'text', 'x': 10, 'y': 43, 'text': 'Design Patterns'}, {'type': 'circle', 'x': 30, 'y': 13, 'radius': 5}]
